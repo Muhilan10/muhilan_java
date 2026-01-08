@@ -1,0 +1,16 @@
+package com.TaskManage.Repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.TaskManage.Entity.UserAuth;
+
+@Repository
+public interface UserAuthRespository extends JpaRepository<UserAuth,Long> {
+	
+	Optional<UserAuth>findByUserOfficialEmail(String userOfficialEmail);
+	Optional<UserAuth>findByResetToken(String resetToken);
+
+}
